@@ -18,6 +18,21 @@ Abrir <http://localhost:5600>. Los datos se guardan en el volumen Docker
 `activitywatch-data` y se conservan al reiniciar o recrear el contenedor.
 `docker compose down -v` elimina el volumen y todos sus datos.
 
+## Imagen publicada
+
+Al publicar un tag `v*` en GitHub, GitHub Actions construye y publica la imagen
+`linux/amd64` en GHCR con el tag de versión y `latest`. Para descargar la última
+versión:
+
+```bash
+docker pull ghcr.io/zeqk/activitywatch-docker:latest
+```
+
+También puedes usar un tag de versión, por ejemplo
+`ghcr.io/zeqk/activitywatch-docker:v0.14.3`. La publicación utiliza
+`GITHUB_TOKEN`; asegúrate de que el permiso de Actions para escribir paquetes
+esté habilitado en el repositorio.
+
 Para seleccionar otra versión, usar el tag de una release oficial:
 
 ```bash
